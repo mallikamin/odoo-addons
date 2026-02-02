@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extraction Template Tree View -->
+    <record id="view_extraction_template_tree" model="ir.ui.view">
+        <field name="name">document.ai.extraction.template.tree</field>
+        <field name="model">document.ai.extraction.template</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="document_type_id"/>
+                <field name="field_name"/>
+                <field name="label"/>
+                <field name="field_type"/>
+                <field name="required"/>
+                <field name="expected_format"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Extraction Template Form View -->
+    <record id="view_extraction_template_form" model="ir.ui.view">
+        <field name="name">document.ai.extraction.template.form</field>
+        <field name="model">document.ai.extraction.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group string="Field Definition">
+                            <field name="document_type_id"/>
+                            <field name="field_name"/>
+                            <field name="label"/>
+                            <field name="field_type"/>
+                            <field name="sequence"/>
+                            <field name="required"/>
+                        </group>
+                        <group string="Extraction Hints">
+                            <field name="description" placeholder="Help LLM understand what to extract..."/>
+                            <field name="expected_format" placeholder="YYYY-MM-DD"/>
+                            <field name="validation_regex"/>
+                            <field name="region_hint"/>
+                        </group>
+                    </group>
+                    <group string="Selection Options" invisible="field_type != 'selection'">
+                        <field name="selection_options" placeholder="One option per line..."/>
+                    </group>
+                    <group string="Target Mapping">
+                        <field name="target_model" placeholder="res.partner"/>
+                        <field name="target_field" placeholder="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Extraction Template Action -->
+    <record id="action_extraction_template" model="ir.actions.act_window">
+        <field name="name">Extraction Templates</field>
+        <field name="res_model">document.ai.extraction.template</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_document_type_user,document.ai.type.user,model_document_ai_type,group_document_ai_user,1,0,0,0
+access_document_type_manager,document.ai.type.manager,model_document_ai_type,group_document_ai_manager,1,1,1,1
+access_extraction_template_user,document.ai.extraction.template.user,model_document_ai_extraction_template,group_document_ai_user,1,0,0,0
+access_extraction_template_manager,document.ai.extraction.template.manager,model_document_ai_extraction_template,group_document_ai_manager,1,1,1,1
+access_document_user,document.ai.document.user,model_document_ai_document,group_document_ai_user,1,1,1,0
+access_document_manager,document.ai.document.manager,model_document_ai_document,group_document_ai_manager,1,1,1,1
+access_extracted_field_user,document.ai.extracted.field.user,model_document_ai_extracted_field,group_document_ai_user,1,1,0,0
+access_extracted_field_manager,document.ai.extracted.field.manager,model_document_ai_extracted_field,group_document_ai_manager,1,1,1,1
+access_correction_log_user,document.ai.correction.log.user,model_document_ai_correction_log,group_document_ai_user,1,0,0,0
+access_correction_log_manager,document.ai.correction.log.manager,model_document_ai_correction_log,group_document_ai_manager,1,1,1,1

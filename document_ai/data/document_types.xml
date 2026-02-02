@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- ==================== CNIC Document Type ==================== -->
+        <record id="document_type_cnic" model="document.ai.type">
+            <field name="name">CNIC (National ID Card)</field>
+            <field name="code">cnic</field>
+            <field name="sequence">10</field>
+            <field name="description">Pakistani Computerized National Identity Card (CNIC/NICOP)</field>
+            <field name="ocr_languages">ur,en</field>
+            <field name="classification_keywords">CNIC
+NICOP
+National Identity
+شناختی کارڈ
+قومی شناختی</field>
+            <field name="extraction_prompt">This is a Pakistani CNIC card. The name appears in both English and Urdu. The CNIC number is 13 digits. Father's name is indicated by "ولدیت".</field>
+        </record>
+
+        <!-- CNIC Extraction Templates -->
+        <record id="template_cnic_name_english" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">name_english</field>
+            <field name="label">Name (English)</field>
+            <field name="description">Full name in English as printed on card</field>
+            <field name="field_type">char</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">10</field>
+            <field name="region_hint">top</field>
+        </record>
+
+        <record id="template_cnic_name_urdu" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">name_urdu</field>
+            <field name="label">Name (Urdu)</field>
+            <field name="description">نام - Full name in Urdu script</field>
+            <field name="field_type">char</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="template_cnic_father_name" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">father_name</field>
+            <field name="label">Father's Name</field>
+            <field name="description">ولدیت - Father's name (Son/Daughter of)</field>
+            <field name="field_type">char</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="template_cnic_number" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">cnic_number</field>
+            <field name="label">CNIC Number</field>
+            <field name="description">13-digit CNIC number</field>
+            <field name="field_type">char</field>
+            <field name="required" eval="True"/>
+            <field name="expected_format">XXXXX-XXXXXXX-X</field>
+            <field name="validation_regex">^\d{5}-?\d{7}-?\d{1}$</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="template_cnic_dob" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">date_of_birth</field>
+            <field name="label">Date of Birth</field>
+            <field name="description">تاریخ پیدائش - Date of birth</field>
+            <field name="field_type">date</field>
+            <field name="expected_format">YYYY-MM-DD</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="template_cnic_gender" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">gender</field>
+            <field name="label">Gender</field>
+            <field name="description">جنس - Male (مرد) or Female (عورت)</field>
+            <field name="field_type">selection</field>
+            <field name="selection_options">Male
+Female</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <record id="template_cnic_address" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">address</field>
+            <field name="label">Permanent Address</field>
+            <field name="description">مستقل پتہ - Permanent address in Urdu</field>
+            <field name="field_type">text</field>
+            <field name="sequence">70</field>
+            <field name="region_hint">bottom</field>
+        </record>
+
+        <record id="template_cnic_issue_date" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">issue_date</field>
+            <field name="label">Issue Date</field>
+            <field name="description">تاریخ اجراء - Card issue date</field>
+            <field name="field_type">date</field>
+            <field name="expected_format">YYYY-MM-DD</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <record id="template_cnic_expiry_date" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_cnic"/>
+            <field name="field_name">expiry_date</field>
+            <field name="label">Expiry Date</field>
+            <field name="description">تاریخ اختتام - Card expiry date</field>
+            <field name="field_type">date</field>
+            <field name="expected_format">YYYY-MM-DD</field>
+            <field name="sequence">90</field>
+        </record>
+
+
+        <!-- ==================== Sale Agreement Document Type ==================== -->
+        <record id="document_type_sale_agreement" model="document.ai.type">
+            <field name="name">Sale Agreement (بیع نامہ)</field>
+            <field name="code">sale_agreement</field>
+            <field name="sequence">20</field>
+            <field name="description">Property sale agreement / deed of sale in Urdu</field>
+            <field name="ocr_languages">ur,en</field>
+            <field name="classification_keywords">بیع نامہ
+Sale Agreement
+فروخت نامہ
+Agreement to Sell
+خریدار
+فروخت کنندہ</field>
+            <field name="extraction_prompt">This is a property sale agreement in Urdu. Extract buyer (خریدار), seller (فروخت کنندہ), property details, and sale amount. Amounts are in Pakistani Rupees.</field>
+        </record>
+
+        <!-- Sale Agreement Extraction Templates -->
+        <record id="template_sale_buyer_name" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">buyer_name</field>
+            <field name="label">Buyer Name</field>
+            <field name="description">خریدار - Name of the buyer/purchaser</field>
+            <field name="field_type">char</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="template_sale_buyer_cnic" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">buyer_cnic</field>
+            <field name="label">Buyer CNIC</field>
+            <field name="description">Buyer's CNIC number</field>
+            <field name="field_type">char</field>
+            <field name="expected_format">XXXXX-XXXXXXX-X</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="template_sale_seller_name" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">seller_name</field>
+            <field name="label">Seller Name</field>
+            <field name="description">فروخت کنندہ - Name of the seller</field>
+            <field name="field_type">char</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="template_sale_seller_cnic" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">seller_cnic</field>
+            <field name="label">Seller CNIC</field>
+            <field name="description">Seller's CNIC number</field>
+            <field name="field_type">char</field>
+            <field name="expected_format">XXXXX-XXXXXXX-X</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="template_sale_property_type" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">property_type</field>
+            <field name="label">Property Type</field>
+            <field name="description">Type of property (plot, house, apartment, etc.)</field>
+            <field name="field_type">selection</field>
+            <field name="selection_options">Plot
+House
+Apartment
+Commercial
+Agricultural</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="template_sale_plot_number" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">plot_number</field>
+            <field name="label">Plot/Unit Number</field>
+            <field name="description">پلاٹ نمبر - Plot or unit number</field>
+            <field name="field_type">char</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <record id="template_sale_block" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">block</field>
+            <field name="label">Block/Sector</field>
+            <field name="description">بلاک - Block or sector name</field>
+            <field name="field_type">char</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <record id="template_sale_area" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">area</field>
+            <field name="label">Area</field>
+            <field name="description">رقبہ - Area in marla, kanal, or sqft</field>
+            <field name="field_type">char</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <record id="template_sale_project" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">project_name</field>
+            <field name="label">Project/Society Name</field>
+            <field name="description">Name of housing society or project</field>
+            <field name="field_type">char</field>
+            <field name="sequence">90</field>
+        </record>
+
+        <record id="template_sale_amount" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">sale_amount</field>
+            <field name="label">Sale Amount</field>
+            <field name="description">قیمت فروخت - Total sale amount in PKR</field>
+            <field name="field_type">monetary</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">100</field>
+        </record>
+
+        <record id="template_sale_advance" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">advance_paid</field>
+            <field name="label">Advance Paid</field>
+            <field name="description">پیشگی رقم - Advance amount paid</field>
+            <field name="field_type">monetary</field>
+            <field name="sequence">110</field>
+        </record>
+
+        <record id="template_sale_date" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">agreement_date</field>
+            <field name="label">Agreement Date</field>
+            <field name="description">تاریخ - Date of agreement</field>
+            <field name="field_type">date</field>
+            <field name="expected_format">YYYY-MM-DD</field>
+            <field name="sequence">120</field>
+        </record>
+
+        <record id="template_sale_witness1" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">witness_1</field>
+            <field name="label">Witness 1</field>
+            <field name="description">گواہ - First witness name</field>
+            <field name="field_type">char</field>
+            <field name="sequence">130</field>
+        </record>
+
+        <record id="template_sale_witness2" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_sale_agreement"/>
+            <field name="field_name">witness_2</field>
+            <field name="label">Witness 2</field>
+            <field name="description">گواہ - Second witness name</field>
+            <field name="field_type">char</field>
+            <field name="sequence">140</field>
+        </record>
+
+
+        <!-- ==================== Payment Receipt Document Type ==================== -->
+        <record id="document_type_payment_receipt" model="document.ai.type">
+            <field name="name">Payment Receipt</field>
+            <field name="code">payment_receipt</field>
+            <field name="sequence">30</field>
+            <field name="description">Payment receipt or voucher</field>
+            <field name="ocr_languages">ur,en</field>
+            <field name="classification_keywords">Receipt
+رسید
+Voucher
+Payment
+Cash Received
+Cheque</field>
+            <field name="extraction_prompt">This is a payment receipt. Extract the amount, date, customer name, and payment method. Amounts are in Pakistani Rupees (Rs. or PKR).</field>
+        </record>
+
+        <!-- Payment Receipt Extraction Templates -->
+        <record id="template_receipt_number" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">receipt_number</field>
+            <field name="label">Receipt Number</field>
+            <field name="description">Receipt or voucher number</field>
+            <field name="field_type">char</field>
+            <field name="sequence">10</field>
+            <field name="region_hint">top_right</field>
+        </record>
+
+        <record id="template_receipt_customer" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">customer_name</field>
+            <field name="label">Customer Name</field>
+            <field name="description">Name of the payer/customer</field>
+            <field name="field_type">char</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="template_receipt_amount" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">amount</field>
+            <field name="label">Amount</field>
+            <field name="description">Payment amount in PKR</field>
+            <field name="field_type">monetary</field>
+            <field name="required" eval="True"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="template_receipt_amount_words" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">amount_words</field>
+            <field name="label">Amount in Words</field>
+            <field name="description">Amount written in words</field>
+            <field name="field_type">char</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="template_receipt_date" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">payment_date</field>
+            <field name="label">Payment Date</field>
+            <field name="description">Date of payment</field>
+            <field name="field_type">date</field>
+            <field name="expected_format">YYYY-MM-DD</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <record id="template_receipt_mode" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">payment_mode</field>
+            <field name="label">Payment Mode</field>
+            <field name="description">Method of payment</field>
+            <field name="field_type">selection</field>
+            <field name="selection_options">Cash
+Cheque
+Bank Transfer
+Online
+Card</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <record id="template_receipt_cheque" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">cheque_number</field>
+            <field name="label">Cheque Number</field>
+            <field name="description">Cheque number if paid by cheque</field>
+            <field name="field_type">char</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <record id="template_receipt_bank" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">bank_name</field>
+            <field name="label">Bank Name</field>
+            <field name="description">Bank name if applicable</field>
+            <field name="field_type">char</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <record id="template_receipt_plot" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">plot_number</field>
+            <field name="label">Plot Number</field>
+            <field name="description">Related plot/unit number</field>
+            <field name="field_type">char</field>
+            <field name="sequence">90</field>
+        </record>
+
+        <record id="template_receipt_project" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">project_name</field>
+            <field name="label">Project Name</field>
+            <field name="description">Related project/society name</field>
+            <field name="field_type">char</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <record id="template_receipt_purpose" model="document.ai.extraction.template">
+            <field name="document_type_id" ref="document_type_payment_receipt"/>
+            <field name="field_name">purpose</field>
+            <field name="label">Purpose</field>
+            <field name="description">Payment purpose or description</field>
+            <field name="field_type">text</field>
+            <field name="sequence">110</field>
+        </record>
+
+    </data>
+</odoo>

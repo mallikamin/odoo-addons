@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Bulk Upload Wizard Form -->
+    <record id="view_bulk_upload_wizard_form" model="ir.ui.view">
+        <field name="name">document.ai.bulk.upload.wizard.form</field>
+        <field name="model">document.ai.bulk.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="document_type_id" placeholder="Auto-detect"/>
+                        <field name="auto_process"/>
+                    </group>
+                    <group>
+                        <field name="document_count" readonly="1"/>
+                    </group>
+                </group>
+                <group string="Upload File">
+                    <field name="file_data" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <group string="Or Select Existing Attachments">
+                    <field name="file_ids" widget="many2many_binary"/>
+                </group>
+                <footer>
+                    <button name="action_upload" string="Upload &amp; Process" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bulk Upload Action -->
+    <record id="action_bulk_upload_wizard" model="ir.actions.act_window">
+        <field name="name">Upload Documents</field>
+        <field name="res_model">document.ai.bulk.upload.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Add to Document menu -->
+    <menuitem
+        id="menu_bulk_upload"
+        name="Upload Documents"
+        parent="menu_document_ai_documents"
+        action="action_bulk_upload_wizard"
+        sequence="5"
+    />
+
+</odoo>

@@ -1,0 +1,19 @@
+# Document AI - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# OCR Engine
+easyocr>=1.7.0
+
+# Image Processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# PDF Processing
+pdf2image>=1.16.0
+PyMuPDF>=1.23.0
+
+# HTTP Client (for Ollama)
+requests>=2.31.0
+
+# Optional: Vector Database for RAG
+# chromadb>=0.4.0

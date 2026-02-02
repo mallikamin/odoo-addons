@@ -2,13 +2,17 @@ version: '3.8'
 
 services:
   odoo:
-    image: odoo:17.0
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: odoo-dev
     ports:
       - "8069:8069"
     volumes:
       - ./asset_tracker:/mnt/extra-addons/asset_tracker
+      - ./document_ai:/mnt/extra-addons/document_ai
       - odoo-data:/var/lib/odoo
+      - odoo-models:/tmp/easyocr_models
     environment:
       - HOST=db
       - USER=odoo
@@ -16,6 +20,9 @@ services:
     depends_on:
       - db
     restart: unless-stopped
+    # Allow connection to host's Ollama
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   db:
     image: postgres:15
@@ -31,3 +38,4 @@ services:
 volumes:
   odoo-data:
   postgres-data:
+  odoo-models:

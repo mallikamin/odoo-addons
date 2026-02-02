@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Document Type Tree View -->
+    <record id="view_document_type_tree" model="ir.ui.view">
+        <field name="name">document.ai.type.tree</field>
+        <field name="model">document.ai.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="ocr_languages"/>
+                <field name="document_count"/>
+                <field name="avg_confidence" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Document Type Form View -->
+    <record id="view_document_type_form" model="ir.ui.view">
+        <field name="name">document.ai.type.form</field>
+        <field name="model">document.ai.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(action_document_ai_document)d" type="action"
+                                class="oe_stat_button" icon="fa-file-text"
+                                context="{'search_default_document_type_id': active_id}">
+                            <field name="document_count" string="Documents" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Document Type Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Basic Info">
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="OCR Settings">
+                            <field name="ocr_languages" placeholder="ur,en"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description" placeholder="Description of this document type..."/>
+                    </group>
+                    <notebook>
+                        <page string="Extraction Templates" name="templates">
+                            <field name="extraction_template_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="field_name"/>
+                                    <field name="label"/>
+                                    <field name="field_type"/>
+                                    <field name="required"/>
+                                    <field name="expected_format"/>
+                                    <field name="region_hint"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Classification" name="classification">
+                            <group>
+                                <field name="classification_keywords"
+                                       placeholder="One keyword per line..."/>
+                            </group>
+                            <group>
+                                <field name="classification_prompt"
+                                       placeholder="Additional context for LLM classification..."/>
+                            </group>
+                        </page>
+                        <page string="Advanced" name="advanced">
+                            <group>
+                                <field name="extraction_prompt"
+                                       placeholder="Additional context for LLM extraction..."/>
+                            </group>
+                            <group>
+                                <field name="preprocess_config"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Document Type Action -->
+    <record id="action_document_type" model="ir.actions.act_window">
+        <field name="name">Document Types</field>
+        <field name="res_model">document.ai.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first document type
+            </p>
+            <p>
+                Document types define how documents are classified and what fields to extract.
+            </p>
+        </field>
+    </record>
+
+</odoo>

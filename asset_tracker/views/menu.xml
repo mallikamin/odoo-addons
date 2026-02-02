@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Main Menu (App) -->
+    <menuitem
+        id="menu_asset_tracker_root"
+        name="Asset Tracker"
+        sequence="100"
+        web_icon="asset_tracker,static/description/icon.png"
+    />
+
+    <!-- Assets Menu -->
+    <menuitem
+        id="menu_asset_assets"
+        name="Assets"
+        parent="menu_asset_tracker_root"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_asset_all"
+        name="All Assets"
+        parent="menu_asset_assets"
+        action="action_asset"
+        sequence="10"
+    />
+
+    <!-- Configuration Menu -->
+    <menuitem
+        id="menu_asset_configuration"
+        name="Configuration"
+        parent="menu_asset_tracker_root"
+        sequence="90"
+    />
+
+    <menuitem
+        id="menu_asset_categories"
+        name="Categories"
+        parent="menu_asset_configuration"
+        action="action_asset_category"
+        sequence="10"
+    />
+
+</odoo>
